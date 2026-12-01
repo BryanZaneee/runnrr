@@ -176,6 +176,23 @@ def test_website_inventory_includes_projects_without_public_repositories():
     assert parser.projects[1]["repository"] == "BryanZaneee/runnrr"
 
 
+def test_portfolio_ignores_non_repository_github_links():
+    from runnrr.github_sync import PortfolioParser
+
+    parser = PortfolioParser()
+    parser.feed(
+        '<article class="work-row" data-id="search"><h4>Search</h4>'
+        '<a href="https://github.com/person">Profile</a>'
+        '<a href="https://github.com/owner/Search/pulls?q=is%3Apr">Pull requests</a>'
+        '<a href="https://github.com/owner/Search">Repository</a>'
+        '<a href="https://github.com/person">Profile</a></article>'
+        '<article class="work-row" data-id="private"><h4>Private</h4>'
+        '<a href="https://github.com/person">Profile</a></article>'
+    )
+    assert parser.projects[0]["repository"] == "owner/Search"
+    assert parser.projects[1]["repository"] is None
+
+
 @pytest.mark.asyncio
 async def test_demo_prompt_limit_prevents_provider_call(monkeypatch, fake_provider_cls):
     from runnrr.agent import run_conversation_stream

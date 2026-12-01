@@ -56,8 +56,8 @@ kbd { font-family: inherit; font-size: 10px; color: #a0a0a9; white-space: nowrap
 .thread-title { font-size: 14px; line-height: 1.35; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-subtitle { color: #a1a1aa; font-size: 11px; height: 14px; width: 100%; display: flex; gap: 5px; align-items: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-subtitle img { width: 11px; height: 11px; opacity: .6; }
-.thread-more { position: absolute; bottom: 5px; right: 5px; opacity: 0; background: var(--sidebar); width: 25px; height: 25px; }
-.thread-row:hover .thread-more, .thread-row:focus-within .thread-more { opacity: 1; }
+.thread-more { position: absolute; bottom: 5px; right: 5px; opacity: 0; background: var(--sidebar); width: 25px; height: 25px; z-index: 1; }
+.thread-row:hover .thread-more, .thread-row:focus-within .thread-more, .thread-row.selected .thread-more { opacity: 1; }
 .thread-shelves { max-height: 42%; overflow-y: auto; flex: none; scrollbar-width: thin; }
 .shelf-toggle { width: 100%; display: flex; align-items: center; gap: 10px; height: 35px; padding: 0 7px; font-size: 11px; color: #8d8d98; border-radius: 6px; }
 .snoozed > .shelf-toggle { color: #4b6de8; }
@@ -65,7 +65,8 @@ kbd { font-family: inherit; font-size: 10px; color: #a0a0a9; white-space: nowrap
 .shelf-line { height: 1px; background: currentColor; opacity: .15; flex: 1; }
 .shelf-toggle img { width: 12px; height: 12px; opacity: .5; }
 .shelf-toggle[aria-expanded=true] img { transform: rotate(180deg); }
-.slim .thread-select { gap: 4px; padding: 8px 9px; }
+.slim .thread-select { gap: 4px; padding: 8px 34px 8px 9px; }
+.slim .thread-more { top: 50%; bottom: auto; transform: translateY(-50%); width: 26px; height: 26px; }
 .slim .thread-title { font-size: 12px; }
 .slim .thread-subtitle { font-size: 10px; }
 .slim .thread-status { display: none; }
@@ -144,7 +145,7 @@ summary::-webkit-details-marker { display: none; }
 .composer-control { display: flex; align-items: center; min-width: 0; gap: 4px; color: #7c7c88; border-radius: 5px; }
 .composer-control:hover { background: #f8f8f9; }
 .composer-control img { width: 15px; height: 15px; opacity: .55; }
-.composer-control select { background: transparent; border: 0; font-size: 13px; padding: 5px 0; max-width: 160px; min-width: 0; cursor: pointer; text-overflow: ellipsis; }
+.composer-control select { background: transparent; border: 0; font-size: 13px; padding: 5px 0; max-width: 185px; min-width: 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toolbar-divider { width: 1px; height: 14px; background: #e7e7eb; margin: 0 3px; }
 #abilities-toggle { width: 26px; height: 26px; margin-left: auto; }
 .send-button { display: inline-flex; justify-content: center; align-items: center; background: var(--accent); width: 32px; height: 32px; border-radius: 50%; flex: none; margin-left: 2px; }
@@ -228,7 +229,7 @@ dialog input { width: 100%; border: 1px solid #dcdce2; border-radius: 6px; paddi
 .primary-button:not(:disabled):hover { background: #1945cf; }
 .danger-button { background: #b74a3e; color: white; }
 .danger-button:not(:disabled):hover { background: #9c392f; }
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; padding: 12px 17px; border-radius: 10px; background: #303039; color: white; box-shadow: 0 5px 20px #0002; z-index: 100; font-size: 12px; max-width: calc(100vw - 24px); }
+.toast { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; padding: 12px 17px; border-radius: 10px; background: #303039; color: white; box-shadow: 0 5px 20px #0002; z-index: 100; font-size: 12px; max-width: calc(100vw - 24px); }
 .toast button { color: #b7c8ff; padding: 3px 5px; border-radius: 4px; font-size: 12px; }
 .toast button:hover { color: #243e97; }
 @keyframes spin { to { transform: rotate(360deg); } }

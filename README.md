@@ -1,17 +1,16 @@
 # Runnrr
 
-A self-hosted control surface for agents doing work beyond coding: customer
-support, research, and other business workflows.
-Runnrr is a portfolio demo built to show employers how agent workflows can feel
-like a complete product. It brings threads, project context, tool activity, and
-usage into one workstation.
-The current runtime calls provider APIs; installed CLI agents and subscription
-harnesses are a future integration.
-Choose an agent, give it a task, and follow its response and tool activity in one place.
+A self-hosted agent workspace for customer support and research, with saved
+threads, project context, tool activity, and usage tracking.
+
+**Live demo:** [bryanzane.com/runnrr](https://bryanzane.com/runnrr/) (ephemeral public sandbox; run locally for SQLite thread persistence, project folder uploads, and usage history).
+
+This portfolio demo calls provider APIs. CLI agents and subscription harnesses
+are planned integrations.
 
 ![Runnrr thread workspace](docs/screenshots/workstation-local.webp)
 
-*The local Runnrr workstation. The separate [EasyAgent showcase](https://bryanzane.com/easyagent/) retains its older interface.*
+*The local Runnrr workstation. Legacy `/easyagent/` links redirect to [bryanzane.com/runnrr](https://bryanzane.com/runnrr/).*
 
 Regenerate: `npm ci && npx playwright install chromium && npm run capture`
 (Node.js and `cwebp` required; start the local runtime first).
@@ -55,7 +54,7 @@ After frontend edits, reload the page. Add `--reload` for backend development.
 
 - **Threads:** compact sidebar with search, rename, pins, snooze, settle,
   restore, and deletion with immediate undo. Snooze moves a thread into its own
-  section until the chosen time, then returns it to the main list—even after
+  section until the chosen time, then returns it to the main list, including after
   reopening the app. It never schedules agent work. Settled threads stay settled
   until restored.
 - **Conversation:** streaming Markdown, expandable tool activity, source labels,
@@ -138,8 +137,7 @@ and Git metadata are not web assets. Private knowledge, resumes, codebase
 dumps, and credentials stay ignored. `kb/frampton/` is the exception: it
 contains public third-party wiki material.
 
-The scope is a polished employer showcase, with simulated support work and
-real agent responses. Production inbox integrations, account systems, and
+The support demo uses simulated customers and real model responses. Production inbox integrations, account systems, and
 autonomous scheduling are outside the current delivery scope. See
 [the roadmap](docs/roadmap/README.md).
 

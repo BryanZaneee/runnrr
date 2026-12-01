@@ -8,6 +8,7 @@ import uuid
 from html.parser import HTMLParser
 
 import httpx
+from fastapi import HTTPException
 
 from runnrr.kb_loader import _safe_resolve
 from runnrr.profiles import PROFILE_ROOT, clear_manifest_cache, load_profile
@@ -31,7 +32,11 @@ class PortfolioParser(HTMLParser):
             self.heading = True
         href = attrs.get("href", "")
         if href.startswith("https://github.com/"):
-            self.row["repository"] = repository_name(href)
+            try:
+                self.row["repository"] = repository_name(href)
+            except HTTPException:
+                # Profile and pull-request links are not repository sources.
+                pass
 
     def handle_data(self, data):
         if self.row is not None and data.strip():
